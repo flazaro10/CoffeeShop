@@ -1,5 +1,33 @@
 "use strict";
 
+const siteMenu = document.querySelector("#site-menu");
+const menuToggle = siteMenu.querySelector("summary");
+
+document.addEventListener("click", (event) => {
+  if (!siteMenu.open) return;
+
+  if (!siteMenu.contains(event.target)) {
+    siteMenu.open = false;
+    return;
+  }
+
+  const link = event.target.closest(".menu-panel a");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const section = document.getElementById(link.hash.slice(1));
+  if (section) {
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+  }
+  siteMenu.open = false;
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !siteMenu.open) return;
+  siteMenu.open = false;
+  menuToggle.focus();
+});
+
 const coffees = [
   { id: "colombia", origin: "Colombia · Huila", name: "Dulce Altura", notes: "Caramelo, manzana roja y cacao", cents: 1490, image: "colombia.webp", alt: "Bolsa de café color terracota sobre un fondo cálido" },
   { id: "etiopia", origin: "Etiopía · Sidama", name: "Flor de Sidama", notes: "Jazmín, melocotón y bergamota", cents: 1690, image: "etiopia.webp", alt: "Bolsa de café verde bosque sobre un fondo verde suave" },

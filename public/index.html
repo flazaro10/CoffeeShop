@@ -34,15 +34,34 @@
 
   <header class="story-nav">
     <a class="wordmark" href="#inicio" aria-label="CoffeeShop, inicio"><i></i>CoffeeShop</a>
-    <nav aria-label="Navegación principal">
-      <a href="#origen" data-chapter="1">Origen</a>
-      <a href="#preparacion" data-chapter="4">Preparación</a>
-      <a href="#cafes">Cafés</a>
-      <a href="#madrid">Madrid</a>
-    </nav>
-    <button class="bag" type="button" id="open-bag" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm4 2V6a3 3 0 1 1 6 0v4"/></svg><span class="bag-label">Cesta</span> <span id="bag-count">0</span>
-    </button>
+    <div class="header-actions">
+      <details class="site-menu" id="site-menu">
+        <summary><span class="menu-icon" aria-hidden="true"></span>Menú</summary>
+        <nav class="menu-panel" aria-label="Navegación principal">
+          <div class="menu-group">
+            <p id="menu-story">Del grano a la taza</p>
+            <ul aria-labelledby="menu-story">
+              <li><a href="#origen">Origen</a></li>
+              <li><a href="#tueste">Tueste</a></li>
+              <li><a href="#aromas">Aromas</a></li>
+              <li><a href="#preparacion">Preparación</a></li>
+              <li><a href="#espresso">Espresso</a></li>
+              <li><a href="#ritual">Degustación</a></li>
+            </ul>
+          </div>
+          <div class="menu-group menu-destinations">
+            <p id="menu-explore">Explorar</p>
+            <ul aria-labelledby="menu-explore">
+              <li><a href="#cafes">Catálogo de cafés <span aria-hidden="true">↗</span></a></li>
+              <li><a href="#madrid">Guía de Madrid <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </details>
+      <button class="bag" type="button" id="open-bag" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Zm4 2V6a3 3 0 1 1 6 0v4"/></svg><span class="bag-label">Cesta</span> <span id="bag-count">0</span>
+      </button>
+    </div>
   </header>
 
   <main>
